@@ -33,11 +33,18 @@ npm run preview  # serve the production build locally
 - `public/assets/` — figures (copied from the paper `figures/`) and `demo.mp4`
   (extracted from the supplementary zip).
 
+## Dataset links
+
+`links` in `src/data/content.js` points at the public Google Drive release
+(HuggingFace is not used):
+
+- `drive` — release root `sign-1m-data` (`demo/` samples + `released/` subsets).
+- `driveHow2Sign` — `released/h2s`, the How2Sign 10× viewpoint augmentation
+  published 2026-08-24 (350,530 clips, ten per-level zips, `params.tar.gz`,
+  `SHA256SUMS`).
+
 ## Pending before publishing
 
-The following links are intentionally pending in `src/data/content.js`:
-
-- [ ] **Links** (`links` object): `huggingface`.
 - [ ] **BibTeX** (`bibtex`) — update any final venue details.
 
 Demo video and all figures are already wired up.

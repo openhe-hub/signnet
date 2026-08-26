@@ -1,13 +1,24 @@
 <script setup>
-import { meta, heroStats, links } from '../data/content.js'
+import { computed } from 'vue'
+import { meta, heroStats, links, news } from '../data/content.js'
 import StatCard from './StatCard.vue'
+
+const latest = computed(() => news.find((n) => n.latest))
 </script>
 
 <template>
   <section id="top" class="hero">
     <div class="container hero-inner">
-      <div class="badge">
-        <span class="dot"></span> {{ meta.venue }} · Accepted
+      <div class="hero-tags">
+        <div class="badge">
+          <span class="dot"></span> {{ meta.venue }} · Accepted
+        </div>
+
+        <a v-if="latest" class="flash" href="#news">
+          <span class="flash-tag">New</span>
+          <span class="flash-text">{{ latest.flash }}</span>
+          <span class="flash-arr">→</span>
+        </a>
       </div>
 
       <h1 class="title">
@@ -49,8 +60,8 @@ import StatCard from './StatCard.vue'
         <a class="btn" :href="links.github" target="_blank" rel="noopener">
           💻 Code
         </a>
-        <a class="btn" :href="links.huggingface" target="_blank" rel="noopener">
-          🤗 Dataset
+        <a class="btn" :href="links.drive" target="_blank" rel="noopener">
+          ⬇️ Dataset
         </a>
         <a class="btn" href="#demo">▶ Demo</a>
       </div>
@@ -85,6 +96,14 @@ import StatCard from './StatCard.vue'
   flex-direction: column;
   align-items: center;
 }
+.hero-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
 .badge {
   display: inline-flex;
   align-items: center;
@@ -96,7 +115,40 @@ import StatCard from './StatCard.vue'
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-soft);
-  margin-bottom: 1.6rem;
+}
+.flash {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.flash:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.flash-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #0a0a12;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.flash-arr {
+  color: var(--accent-2);
+  transition: transform 0.18s ease;
+}
+.flash:hover .flash-arr {
+  transform: translateX(3px);
 }
 .dot {
   width: 8px;

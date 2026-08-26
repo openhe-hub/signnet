@@ -35,7 +35,7 @@ async function copyBibtex() {
         <div class="foot-links">
           <a :href="links.paper" target="_blank" rel="noopener">Paper</a>
           <a :href="links.github" target="_blank" rel="noopener">GitHub</a>
-          <a :href="links.huggingface" target="_blank" rel="noopener">HuggingFace</a>
+          <a :href="links.drive" target="_blank" rel="noopener">Dataset</a>
           <a :href="links.arxiv" target="_blank" rel="noopener">arXiv</a>
         </div>
       </div>

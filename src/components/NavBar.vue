@@ -9,6 +9,7 @@ const navItems = [
   { href: '#demo', label: 'Demo' },
   { href: '#benchmark', label: 'Benchmark' },
   { href: '#results', label: 'Results' },
+  { href: '#news', label: 'News' },
   { href: '#download', label: 'Download' },
 ]
 

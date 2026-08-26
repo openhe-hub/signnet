@@ -7,6 +7,7 @@ import PipelineSection from './components/PipelineSection.vue'
 import DemoSection from './components/DemoSection.vue'
 import BenchmarkSection from './components/BenchmarkSection.vue'
 import ResultsSection from './components/ResultsSection.vue'
+import NewsSection from './components/NewsSection.vue'
 import DownloadSection from './components/DownloadSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 </script>
@@ -21,6 +22,7 @@ import SiteFooter from './components/SiteFooter.vue'
     <DemoSection />
     <BenchmarkSection />
     <ResultsSection />
+    <NewsSection />
     <DownloadSection />
   </main>
   <SiteFooter />

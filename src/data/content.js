@@ -7,9 +7,45 @@ export const links = {
   paper: 'assets/signnet-1m-paper.pdf',
   arxiv: 'https://arxiv.org/abs/2606.24361',
   github: 'https://github.com/openhe-hub/SignNet-1M',
-  huggingface: '#',
+  // Public release root ("sign-1m-data"): demo/ samples + released/ subsets.
+  drive: 'https://drive.google.com/drive/folders/1Wc43peMNvbkyQ_VGgqi9vdYjA_0Fc3HX',
+  // released/h2s — How2Sign 10× viewpoint augmentation, published 2026-08-24.
+  driveHow2Sign: 'https://drive.google.com/drive/folders/1KkESAcJLqdPNNe8msInT8rDxEKIOZIHu',
   video: 'assets/demo.mp4',
 }
+
+// -----------------------------------------------------------------------------
+// Release changelog — newest first. `latest: true` drives the hero flash and the
+// featured card in the News section.
+// -----------------------------------------------------------------------------
+export const news = [
+  {
+    date: '2026.08.24',
+    tag: 'Dataset release',
+    title: 'How2Sign 10× viewpoint augmentation is public',
+    body: 'All 35,053 How2Sign clips re-rendered at ten view-difficulty levels — 350,530 videos in total, 512×512 H.264, each keeping its source frame rate and frame count. Shipped as ten independent per-level zips (134 GiB), plus per-clip render parameters (yaw / pitch / zoom, avatar, frame counts) and SHA256 checksums. Six clips of 35,059 are absent by design: their SMPL-X packs contain NaN and cannot be rendered.',
+    href: links.driveHow2Sign,
+    cta: 'Open the release folder',
+    flash: 'How2Sign 10× is out — 350,530 clips on Google Drive',
+    latest: true,
+  },
+  {
+    date: '2026.06.26',
+    tag: 'Samples',
+    title: 'Viewpoint and identity-swap demo clips on Drive',
+    body: 'Sample renders for How2Sign, Phoenix14T and CSL-Daily covering both the novel-view axis and signer substitution, for anyone who wants to inspect render quality before downloading a full subset.',
+    href: links.drive,
+    cta: 'Browse the samples',
+  },
+  {
+    date: '2026.06.24',
+    tag: 'Preprint',
+    title: 'Paper on arXiv, project page online',
+    body: 'The SignNet-1M preprint, the augmentation pipeline description, and the full Orig / Zero-shot / Trained benchmark tables went public.',
+    href: links.arxiv,
+    cta: 'Read the preprint',
+  },
+]
 
 export const meta = {
   title: 'SignNet-1M',
@@ -291,11 +327,18 @@ export const sampleFigures = [
 
 export const downloads = [
   {
-    icon: '🤗',
-    title: 'Dataset on HuggingFace',
-    body: '~1M augmented clips with sentence-level translations, gloss annotations (DGS/CSL), and augmentation metadata (factor axis + severity). Released under a non-commercial license with a standardized data card.',
+    icon: '⬇️',
+    title: 'How2Sign 10× — available now',
+    body: '350,530 clips: all 35,053 How2Sign clips rendered at 10 view-difficulty levels (512×512, H.264, source frame rate and frame count preserved). Ten independent per-level zips, 134 GiB total, plus per-clip render parameters and SHA256 checksums.',
+    cta: 'Download the release',
+    href: links.driveHow2Sign,
+  },
+  {
+    icon: '🗂️',
+    title: 'Dataset on Google Drive',
+    body: '~1M augmented clips with sentence-level translations, gloss annotations (DGS/CSL), and augmentation metadata (factor axis + severity). Released under a non-commercial license, subset by subset, in the public dataset folder.',
     cta: 'Browse the dataset',
-    href: links.huggingface,
+    href: links.drive,
   },
   {
     icon: '💻',
@@ -316,6 +359,11 @@ export const releasePlan = [
     date: '2026.Jul',
     title: 'ASL Release',
     body: 'Open-source the full ASL dataset and complete 3DGS code.',
+  },
+  {
+    date: '2026.Aug',
+    title: 'How2Sign Release',
+    body: 'How2Sign 10× viewpoint augmentation published on Google Drive: 350,530 clips across ten difficulty levels, with render parameters (yaw / pitch / zoom per clip) and SHA256 checksums.',
   },
   {
     date: '2026.Sept',

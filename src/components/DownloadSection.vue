@@ -64,7 +64,7 @@ import { downloads, releasePlan } from '../data/content.js'
 .dl-grid {
   margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.1rem;
 }
 .dl {
