@@ -1,5 +1,11 @@
 <script setup>
 import { downloads, releasePlan } from '../data/content.js'
+
+const statusLabel = {
+  done: '✓ Released',
+  next: 'Next up',
+  planned: 'Planned',
+}
 </script>
 
 <template>
@@ -47,10 +53,15 @@ import { downloads, releasePlan } from '../data/content.js'
             class="timeline-item"
             :style="{ transitionDelay: i * 80 + 'ms' }"
           >
-            <div class="time-dot"></div>
+            <div class="time-dot" :class="item.status"></div>
             <div class="time-date mono">{{ item.date }}</div>
             <div class="time-body">
-              <h4>{{ item.title }}</h4>
+              <div class="time-head">
+                <h4>{{ item.title }}</h4>
+                <span v-if="item.status" class="status" :class="item.status">
+                  {{ statusLabel[item.status] }}
+                </span>
+              </div>
               <p>{{ item.body }}</p>
             </div>
           </li>
@@ -142,6 +153,42 @@ import { downloads, releasePlan } from '../data/content.js'
   background: var(--grad);
   box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.14);
 }
+.time-dot.done {
+  background: var(--gain);
+  box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.16);
+}
+.time-dot.planned {
+  background: var(--text-soft);
+  opacity: 0.55;
+  box-shadow: none;
+}
+.time-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+.status {
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.status.done {
+  color: var(--gain);
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+}
+.status.next {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.14);
+}
 .time-date {
   color: var(--accent-2);
   font-size: 0.88rem;
@@ -150,7 +197,6 @@ import { downloads, releasePlan } from '../data/content.js'
 }
 .time-body h4 {
   font-size: 1rem;
-  margin-bottom: 0.25rem;
 }
 .time-body p {
   margin: 0;

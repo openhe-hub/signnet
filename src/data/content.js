@@ -352,21 +352,31 @@ export const downloads = [
 export const releasePlan = [
   {
     date: '2026.Jun',
+    status: 'done',
     title: 'Sample Release',
-    body: 'Open-source sample dataset and core 3DGS code.',
+    body: 'Demo clips on Google Drive — viewpoint and identity-swap renders for How2Sign, Phoenix14T and CSL-Daily — together with the core 3DGS rendering code.',
   },
   {
     date: '2026.Jul',
-    title: 'ASL Release',
-    body: 'Open-source the full ASL dataset and complete 3DGS code.',
+    status: 'done',
+    title: 'Pipeline Release',
+    body: 'Augmentation pipeline, configs and scripts open-sourced in the SignNet-1M repository.',
   },
   {
     date: '2026.Aug',
+    status: 'done',
     title: 'How2Sign Release',
     body: 'How2Sign 10× viewpoint augmentation published on Google Drive: 350,530 clips across ten difficulty levels, with render parameters (yaw / pitch / zoom per clip) and SHA256 checksums.',
   },
   {
     date: '2026.Sept',
+    status: 'next',
+    title: 'DGS & CSL Release',
+    body: 'Phoenix14T (DGS) and CSL-Daily augmented subsets, packaged per difficulty level like the How2Sign release.',
+  },
+  {
+    date: '2026.Oct',
+    status: 'planned',
     title: 'Full Release',
     body: 'Open-source the full dataset and complete generation, translation, and evaluation code.',
   },
